@@ -76,7 +76,7 @@ Custom-Search-Engine/
 │   └── text_processor.py
 ├── frontend/
 │   ├── index.html
-│   ├── CSS stylesheet
+│   ├── style.css
 │   └── app.js
 ├── data/                      # Generated at runtime
 │   ├── documents.json
