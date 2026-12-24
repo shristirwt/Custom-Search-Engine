@@ -1,10 +1,11 @@
-from indexer import InvertedIndex 
-from query_parser import parse_query 
-from ranker import rank_documents 
-from storage import load_data
-from functools import lru_cache
-from ranker import rank_documents, calculate_document_lengths
 import json
+
+from functools import lru_cache
+
+from .indexer import InvertedIndex
+from .query_parser import parse_query
+from .ranker import rank_documents, calculate_document_lengths
+from .storage import load_data, DOCUMENTS_FILE, INDEX_FILE
 
 
 class SearchIndexError(Exception):
@@ -47,8 +48,8 @@ def generate_snippet(text, query_terms, snippet_length = 200):
 def load_search_data():
 
     try:
-        documents = load_data("documents.json")
-        saved_index = load_data("index.json")
+        documents = load_data(DOCUMENTS_FILE)
+        saved_index = load_data(INDEX_FILE)
 
     except (OSError, json.JSONDecodeError, UnicodeError) as e:
         raise SearchIndexError(

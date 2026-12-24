@@ -82,8 +82,8 @@ def calculate_document_lengths(index):
 
 
 if __name__ == "__main__":
-    from crawler import crawl
-    from indexer import InvertedIndex
+    from .crawler import crawl
+    from .indexer import InvertedIndex
 
     documents = crawl("https://openai.com", max_pages=5)
 

@@ -1,4 +1,10 @@
 import json
+from pathlib import Path
+
+DATA_DIR = Path("data")
+
+DOCUMENTS_FILE = DATA_DIR / "documents.json"
+INDEX_FILE = DATA_DIR / "index.json"
 
 def save_data(data, filename):
     with open(filename, 'w', encoding='utf-8') as file:

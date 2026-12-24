@@ -1,8 +1,13 @@
 import argparse
 
-from crawler import crawl
-from indexer import InvertedIndex
-from storage import save_data
+from search_engine.crawler import crawl
+from search_engine.indexer import InvertedIndex
+from search_engine.storage import (
+    save_data,
+    DATA_DIR,
+    DOCUMENTS_FILE,
+    INDEX_FILE
+)
 
 
 if __name__ == "__main__":
@@ -36,7 +41,9 @@ if __name__ == "__main__":
     print(f"Documents indexed: {len(documents)}")
     print(f"Unique terms: {len(index.index)}")
 
-    save_data(documents, "documents.json")
-    save_data(dict(index.index), "index.json")
+    DATA_DIR.mkdir(exist_ok=True)
+
+    save_data(documents, DOCUMENTS_FILE)
+    save_data(dict(index.index), INDEX_FILE)
 
     print("\nIndex built and saved successfully")

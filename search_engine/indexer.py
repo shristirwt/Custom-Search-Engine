@@ -1,5 +1,5 @@
 from collections import defaultdict
-from text_processor import tokenize
+from .text_processor import tokenize
 
 
 class InvertedIndex:

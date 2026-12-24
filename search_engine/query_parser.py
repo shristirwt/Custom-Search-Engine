@@ -1,4 +1,4 @@
-from text_processor import tokenize
+from .text_processor import tokenize
 
 
 def parse_query(query):
