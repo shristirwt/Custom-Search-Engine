@@ -1,5 +1,4 @@
 import math 
-from text_processor import tokenize
 
 def calculate_tf(term_frequency, total_terms):
     if total_terms == 0:
@@ -22,38 +21,65 @@ def calculate_tfidf(term_frequency, total_terms, total_documents, document_frequ
     return tf * idf
 
 
-def rank_documents(index, documents, query_terms):
+def rank_documents(
+    index,
+    documents,
+    query_terms,
+    document_lengths=None,
+    matching_docs=None
+):
+    if document_lengths is None:
+        document_lengths = calculate_document_lengths(index)
+
     scores = {}
-    
     total_documents = len(documents)
-    
+
     for term in query_terms:
+
         postings = index.search(term)
-        
         document_frequency = len(postings)
-        
-        idf = calculate_idf(total_documents, document_frequency)
-        
+
+        idf = calculate_idf(
+            total_documents,
+            document_frequency
+        )
+
         for doc_id, term_frequency in postings.items():
-            total_terms = len(tokenize(documents[doc_id]["text"]))
-            
-            tf = calculate_tf(term_frequency, total_terms)
-            
-            score = tf * idf 
-            
-            if doc_id not in scores:
-                scores[doc_id] = 0
-                
-            scores[doc_id] += score
-    
-    ranked_results = sorted(
+
+            if matching_docs is not None:
+                if doc_id not in matching_docs:
+                    continue
+
+            total_terms = document_lengths.get(doc_id, 0)
+
+            tf = calculate_tf(
+                term_frequency,
+                total_terms
+            )
+
+            score = tf * idf
+
+            scores[doc_id] = scores.get(doc_id, 0) + score
+
+    return sorted(
         scores.items(),
-        key = lambda item: item[1],
+        key=lambda item: item[1],
         reverse=True
     )
-            
-    return ranked_results 
-    
+
+
+def calculate_document_lengths(index):
+    document_lengths = {}
+
+    for postings in index.index.values():
+        for doc_id, frequency in postings.items():
+
+            document_lengths[doc_id] = (
+                document_lengths.get(doc_id, 0) + frequency
+            )
+
+    return document_lengths
+
 
 if __name__ == "__main__":
     from crawler import crawl

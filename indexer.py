@@ -23,23 +23,27 @@ class InvertedIndex:
     
 
     def search_query(self, query):
-        operator = query["operator"]
-        terms = query["terms"]
-        
-        if not terms:
-            return set()
-        
-        results = set(self.search(terms[0]).keys())
-        
-        for term in terms[1:]:
-            documents = set(self.search(term).keys())
-            
-            if operator == "AND":
-                results = results & documents
-                
-            elif operator == "OR":
-                results = results | documents
-                
-        return results 
+        groups = query["groups"]
+
+        final_results = set()
+
+        for group in groups:
+            if not group:
+                continue
+
+            group_results = set(
+                self.search(group[0]).keys()
+            )
+
+            for term in group[1:]:
+                documents = set(
+                    self.search(term).keys()
+                )
+
+                group_results &= documents
+
+            final_results |= group_results
+
+        return final_results
     
     
